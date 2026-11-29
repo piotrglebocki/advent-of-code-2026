@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build day",
+            "type": "shell",
+            "command": "cmake -S ${workspaceFolder} -B ${workspaceFolder}/build -DCMAKE_BUILD_TYPE=Debug -Wno-dev && cmake --build ${workspaceFolder}/build --target day${input:day} -j",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run day",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.sh ${input:day} ${input:inputFile}",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Build all",
+            "type": "shell",
+            "command": "cmake -S ${workspaceFolder} -B ${workspaceFolder}/build -DCMAKE_BUILD_TYPE=Debug -Wno-dev && cmake --build ${workspaceFolder}/build -j",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "day",
+            "description": "Day number, two digits (e.g. 01, 12)",
+            "type": "promptString",
+            "default": "01"
+        },
+        {
+            "id": "inputFile",
+            "description": "Input file in the day directory",
+            "type": "pickString",
+            "options": ["input.txt", "example.txt"],
+            "default": "input.txt"
+        }
+    ]
+}

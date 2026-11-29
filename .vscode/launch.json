@@ -1,0 +1,43 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(lldb) Debug day",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/day${input:day}",
+            "args": ["${input:inputFile}"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/days/day${input:day}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "Build all"
+        },
+        {
+            "name": "(CodeLLDB) Debug day",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/day${input:day}",
+            "args": ["${input:inputFile}"],
+            "cwd": "${workspaceFolder}/days/day${input:day}",
+            "terminal": "integrated",
+            "preLaunchTask": "Build all"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "day",
+            "description": "Day number, two digits (e.g. 01, 12)",
+            "type": "promptString",
+            "default": "01"
+        },
+        {
+            "id": "inputFile",
+            "description": "Input file in the day directory",
+            "type": "pickString",
+            "options": ["input.txt", "example.txt"],
+            "default": "input.txt"
+        }
+    ]
+}

@@ -1,0 +1,4 @@
+/build*
+/.cache
+# Puzzle inputs are personal - AoC asks not to publish them
+input.txt

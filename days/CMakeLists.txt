@@ -1,0 +1,12 @@
+# Every days/dayNN/ directory becomes an executable target named dayNN.
+file(GLOB DAY_DIRS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/day*)
+foreach(DAY ${DAY_DIRS})
+    if(IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/${DAY})
+        file(GLOB_RECURSE DAY_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${DAY}/*.cpp)
+        if(DAY_SOURCES)
+            add_executable(${DAY} ${DAY_SOURCES})
+            target_include_directories(${DAY} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/${DAY})
+            target_link_libraries(${DAY} PRIVATE aoc_utils)
+        endif()
+    endif()
+endforeach()
