@@ -15,6 +15,9 @@ fi
 cp -R "$ROOT/templates/day" "$DIR"
 touch "$DIR/input.txt" "$DIR/example.txt"
 
+# Regenerate build/compile_commands.json so clangd picks up the new day's include paths.
+cmake -S "$ROOT" -B "$ROOT/build" -DCMAKE_BUILD_TYPE=Debug -Wno-dev > /dev/null
+
 echo "Created days/$DAY (target: $DAY)"
 echo "  paste puzzle input into  days/$DAY/input.txt"
 echo "  paste example input into days/$DAY/example.txt"
