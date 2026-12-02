@@ -13,7 +13,7 @@ long long part1(const std::string& program) {
   int position = 0;
 
   for (char c : program) {
-    while (pattern[(++position) % 6] != c);
+    while (pattern.at((++position) % 6) != c);
   }
   return position;
 }
@@ -23,20 +23,21 @@ long long part2(const std::string& program) {
   for (char c : program) {
     ++char_counts[c];
   }
-  
-  int size = program.size();
+
+  int size = static_cast<int>(program.size());
   int distance = 0;
   int position = 0;
 
-  while (size--) {
-    char current = pattern[position % 6];
+  while (size-- > 0) {
+    char current = pattern.at(position % 6);
     for (int i = 6; i >= 1; --i) {
-      int new_position = (position + i) % 6;
-      char new_char = pattern[new_position];
-      if (char_counts[new_char] > 0) {
-        --char_counts[new_char];
+      const int new_position = (position + i) % 6;
+      const char new_char = pattern.at(new_position);
+      const int count = char_counts[new_char];
+      if (count > 0) {
+        char_counts[new_char] = 0;
         position = new_position;
-        distance += i;
+        distance += i + ((count - 1) * 6);
         break;
       }
     }
