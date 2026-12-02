@@ -1,7 +1,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
+
 #include "utils/input_utils.h"
+#include "utils/time.h"
 
 namespace {
 
@@ -21,8 +23,15 @@ long long part2(const std::vector<std::string>& lines) {
 int main(int argc, char* argv[]) {
   const std::string path = argc > 1 ? argv[1] : "input.txt";
   const auto lines = read_string_lines(path);
-
-  std::cout << "Part 1: " << part1(lines) << '\n';
-  std::cout << "Part 2: " << part2(lines) << '\n';
+  {
+    std::cout << "====== Part 1 ======\n";
+    ScopedTimeLog log("");
+    std::cout << "result   = " << part1(lines) << '\n';
+  }
+  {
+    std::cout << "\n====== Part 2 ======\n";
+    ScopedTimeLog log("");
+    std::cout << "result   = " << part1(lines) << '\n';
+  }
   return 0;
 }

@@ -4,6 +4,7 @@
 #include <unordered_map>
 
 #include "utils/input_utils.h"
+#include "utils/time.h"
 
 namespace {
 
@@ -35,9 +36,9 @@ long long part2(const std::string& program) {
       const char new_char = pattern.at(new_position);
       const int count = char_counts[new_char];
       if (count > 0) {
-        char_counts[new_char] = 0;
+        --char_counts[new_char];
         position = new_position;
-        distance += i + ((count - 1) * 6);
+        distance += i;
         break;
       }
     }
