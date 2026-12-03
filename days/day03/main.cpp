@@ -12,14 +12,6 @@ constexpr char GROUND = '.';
 struct Square {
   int size;
 
-  [[nodiscard]] bool fit_to_board(
-      const std::vector<std::vector<char>>& grid, int top, int left
-  ) const {
-    const int grid_width = grid.front().size();
-    const int grid_height = grid.size();
-    return left + size <= grid_width && top + size <= grid_height;
-  }
-
   [[nodiscard]] bool match(
       const std::vector<std::vector<char>>& grid, int top, int left
   ) const {
@@ -77,9 +69,9 @@ long long part1(const std::vector<std::vector<char>>& grid) {
   long long count = 0;
 
   for (const auto& rect : rectangles) {
-    for (int left = 0; left < width; ++left) {
-      for (int top = 0; top < height; ++top) {
-        if (rect.fit_to_board(grid, top, left) && rect.match(grid, top, left)) {
+    for (int left = 0; left < width - rect.size + 1; ++left) {
+      for (int top = 0; top < height - rect.size + 1; ++top) {
+        if (rect.match(grid, top, left)) {
           ++count;
         }
       }
@@ -95,9 +87,8 @@ long long part2(const std::vector<std::vector<char>>& grid) {
   long long count = 0;
 
   for (const auto& rect : rectangles) {
-    for (int left = 0; left < width; ++left) {
-      for (int top = 0; top < height; ++top) {
-        if (rect.fit_to_board(grid, top, left)) {
+    for (int left = 0; left < width - rect.size + 1; ++left) {
+      for (int top = 0; top < height - rect.size + 1; ++top) {
           RotatedSquare rot_rect(left, top, rect.size);
           for (int i = 0; i < rect.size - 1; ++i) {
             if (rot_rect.match(grid)) {
@@ -105,7 +96,6 @@ long long part2(const std::vector<std::vector<char>>& grid) {
             }
             rot_rect.rotate();
           }
-        }
       }
     }
   }
