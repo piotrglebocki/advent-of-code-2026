@@ -31,7 +31,7 @@ int main(int argc, char* argv[]) {
   {
     std::cout << "\n====== Part 2 ======\n";
     ScopedTimeLog log("");
-    std::cout << "result   = " << part1(lines) << '\n';
+    std::cout << "result   = " << part2(lines) << '\n';
   }
   return 0;
 }
