@@ -107,6 +107,7 @@ bool is_matching_pattern(std::string_view barcode, std::string_view pattern) {
 long long min_instructions(const std::string& barcode) {
   int count = 1;
   while (count < barcode.size()) {
+    std::cout << "Checking pattern with size : " << count << "\n";
     auto pattern = barcode.substr(0, count);
     auto possible_patterns = all_possible_patterns(pattern);
     for (const auto& p : possible_patterns) {
@@ -128,8 +129,12 @@ long long part1(const std::vector<std::string>& lines) {
 }
 
 long long part2(const std::vector<std::string>& lines) {
-  (void)lines;
-  return 0;
+  std::string barcode = "";
+  for (const auto& line : lines) {
+    barcode += line;
+  }
+  std::cout << "Barcode size : " << barcode.size() << "\n";
+  return min_instructions(barcode);
 }
 
 }  // namespace
