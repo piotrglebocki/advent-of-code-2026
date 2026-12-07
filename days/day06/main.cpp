@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cctype>
 #include <climits>
 #include <cstddef>
@@ -47,22 +48,69 @@ Connection parse_line(const std::string& line) {
   return connection;
 }
 
-std::vector<Connection> read_connections(const std::vector<std::string>& lines) {
-  std::vector<Connection> connections;
-  connections.reserve(lines.size());
+int read_connections(
+    const std::vector<std::string>& lines, std::vector<Connection>& out
+) {
+  int vertex_count = 0;
+  out.reserve(lines.size());
   for (const auto& line : lines) {
     if (line.empty()) continue;
-    connections.push_back(parse_line(line));
+    auto conn = parse_line(line);
+    vertex_count =
+        max(vertex_count,
+            max(conn.from, *std::max_element(conn.to.begin(), conn.to.end())));
+    out.push_back(conn);
   }
-  return connections;
+  return vertex_count;
+}
+
+std::vector<std::vector<bool>> build_neighbour_matrix(
+    const std::vector<Connection>& connections, int vertex_count
+) {
+  const int size = vertex_count + 1;
+  std::vector<std::vector<bool>> matrix(size, std::vector<bool>(size, false));
+  for (const auto& [from, neighbours] : connections) {
+    for (auto to : neighbours) {
+      matrix[from][to] = true;
+      matrix[to][from] = true;
+    }
+  };
+  return matrix;
+}
+
+void print_neighbour_matrix(const std::vector<std::vector<bool>>& matrix) {
+  std::cout << "\nNeighbourhood matrix\n";
+  for (size_t row = 0; row < matrix.size(); ++row) {
+    for (size_t col = 0; col < matrix.front().size(); ++col) {
+      if (row == 0) {
+        std::cout << col << " ";
+      } else if (col == 0) {
+        std::cout << row << " ";
+      } else {
+        std::cout << matrix[row][col] << " ";
+      }
+    }
+    std::cout << "\n";
+  }
+  std::cout << "====================\n";
+}
+
+vector<int> find_corners(const std::vector<std::vector<bool>>& matrix) {
+  vector<int> corners;
+  corners.reserve(4);
+  for (size_t vertex = 1; vertex < matrix.size(); ++vertex) {
+    // TODO
+  }
+  return corners;
 }
 
 long long part1(const std::vector<std::string>& lines) {
   (void)lines;
-  const auto connections = read_connections(lines);
-  for (const auto& conn : connections) {
-    conn.print();
-  }
+
+  std::vector<Connection> connections;
+  auto vertex_count = read_connections(lines, connections);
+  auto matrix = build_neighbour_matrix(connections, vertex_count);
+  
   return 0;
 }
 
