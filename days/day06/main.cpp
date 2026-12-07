@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <iostream>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include "utils/input_utils.h"
@@ -64,42 +65,40 @@ int read_connections(
   return vertex_count;
 }
 
-std::vector<std::vector<bool>> build_neighbour_matrix(
+std::vector<std::unordered_set<int>> build_neighbour_list(
     const std::vector<Connection>& connections, int vertex_count
 ) {
   const int size = vertex_count + 1;
-  std::vector<std::vector<bool>> matrix(size, std::vector<bool>(size, false));
+  std::vector<std::unordered_set<int>> list(size, std::unordered_set<int>());
+
   for (const auto& [from, neighbours] : connections) {
     for (auto to : neighbours) {
-      matrix[from][to] = true;
-      matrix[to][from] = true;
+      list[from].insert(to);
+      list[to].insert(from);
     }
   };
-  return matrix;
+  return list;
 }
 
-void print_neighbour_matrix(const std::vector<std::vector<bool>>& matrix) {
-  std::cout << "\nNeighbourhood matrix\n";
-  for (size_t row = 0; row < matrix.size(); ++row) {
-    for (size_t col = 0; col < matrix.front().size(); ++col) {
-      if (row == 0) {
-        std::cout << col << " ";
-      } else if (col == 0) {
-        std::cout << row << " ";
-      } else {
-        std::cout << matrix[row][col] << " ";
-      }
+void print_neighbour_list(const std::vector<std::unordered_set<int>>& list) {
+  std::cout << "\nNeighbourhood list\n";
+  for (size_t i = 1; i < list.size(); ++i) {
+    std::cout << i << "->";
+    for (auto to : list[i]) {
+      std::cout << to << ",";
     }
     std::cout << "\n";
   }
   std::cout << "====================\n";
 }
 
-vector<int> find_corners(const std::vector<std::vector<bool>>& matrix) {
+vector<int> find_corners(const std::vector<std::unordered_set<int>>& list) {
   vector<int> corners;
   corners.reserve(4);
-  for (size_t vertex = 1; vertex < matrix.size(); ++vertex) {
-    // TODO
+  for (int vertex = 1; vertex < list.size(); ++vertex) {
+    if (list[vertex].size() == 2) {
+      corners.push_back(vertex);
+    }
   }
   return corners;
 }
@@ -108,9 +107,9 @@ long long part1(const std::vector<std::string>& lines) {
   (void)lines;
 
   std::vector<Connection> connections;
-  auto vertex_count = read_connections(lines, connections);
-  auto matrix = build_neighbour_matrix(connections, vertex_count);
-  
+  const auto vertex_count = read_connections(lines, connections);
+  const auto neighbour_list = build_neighbour_list(connections, vertex_count);
+  const auto corners = find_corners(neighbour_list);
   return 0;
 }
 
