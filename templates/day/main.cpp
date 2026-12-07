@@ -26,12 +26,14 @@ int main(int argc, char* argv[]) {
   {
     std::cout << "====== Part 1 ======\n";
     ScopedTimeLog log("");
-    std::cout << "result   = " << part1(lines) << '\n';
+    const auto res = part1(lines);
+    std::cout << "result   = " << res << '\n';
   }
   {
     std::cout << "\n====== Part 2 ======\n";
     ScopedTimeLog log("");
-    std::cout << "result   = " << part2(lines) << '\n';
+    const auto res = part2(lines);
+    std::cout << "result   = " << res << '\n';
   }
   return 0;
 }
