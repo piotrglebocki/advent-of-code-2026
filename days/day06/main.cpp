@@ -5,10 +5,13 @@
 #include <cmath>
 #include <cstddef>
 #include <iostream>
+#include <iterator>
 #include <queue>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "utils/input_utils.h"
@@ -141,9 +144,65 @@ std::vector<int> find_all_vertices_distant_from(
   return results;
 }
 
-long long part1(const std::vector<std::string>& lines) {
-  (void)lines;
+int distance_from_to(
+    int from,
+    int to,
+    const std::unordered_map<int, std::unordered_set<int>>& neighbour_list
+) {
+  if (from == to) return 0;
 
+  std::queue<int> q;
+  std::unordered_set<int> visited;
+  visited.insert(from);
+
+  q.push(from);
+  int distance = 0;
+
+  while (!q.empty()) {
+    auto size = q.size();
+    while (size--) {
+      int vertex = q.front();
+      q.pop();
+
+      if (vertex == to) {
+        return distance;
+      }
+
+      const auto& neighbours = neighbour_list.at(vertex);
+      for (auto n : neighbours) {
+        if (!visited.contains(n)) {
+          q.push(n);
+          visited.insert(n);
+        }
+      }
+    }
+    ++distance;
+  }
+  return -1;
+}
+
+using Point = std::pair<int, int>;
+
+std::set<Point> ring(const Point& pt, int distance) {
+  std::set<Point> results;
+  int x = pt.first - distance;
+  int y = pt.second;
+  for (int i = 0; i < distance; ++i) results.insert({x++, y++});
+  for (int i = 0; i < distance; ++i) results.insert({x++, y--});
+  for (int i = 0; i < distance; ++i) results.insert({x--, y--});
+  for (int i = 0; i < distance; ++i) results.insert({x--, y++});
+  return results;
+}
+
+std::set<Point> intersect(const std::set<Point>& a, const std::set<Point>& b) {
+  std::set<Point> result;
+  std::set_intersection(
+      a.begin(), a.end(), b.begin(), b.end(), std::inserter(result, result.begin())
+  );
+  return result;
+}
+
+long long part1(const std::vector<std::string>& lines) {
   const auto connections = read_connections(lines);
   const auto neighbour_list = build_neighbour_list(connections);
   const auto corners = find_corners(neighbour_list);
@@ -169,7 +228,33 @@ long long part1(const std::vector<std::string>& lines) {
 }
 
 long long part2(const std::vector<std::string>& lines) {
-  (void)lines;
+  const auto connections = read_connections(lines);
+  const auto neighbour_list = build_neighbour_list(connections);
+
+  // const auto target_vertex = 7;
+  // const Point point_1{11, 20};
+  // const Point point_2{10, 22};
+  // const Point point_3{12, 20};
+
+
+  const auto target_vertex = 2026;
+  const Point point_1{47, 30};
+  const Point point_2{29, 59};
+  const Point point_3{56, 35};
+
+  const auto dist_1 = distance_from_to(1, target_vertex, neighbour_list);
+  const auto dist_2 = distance_from_to(2, target_vertex, neighbour_list);
+  const auto dist_3 = distance_from_to(3, target_vertex, neighbour_list);
+
+  auto ring_1 = ring(point_1, dist_1);
+  auto ring_2 = ring(point_2, dist_2);
+  auto ring_3 = ring(point_3, dist_3);
+
+  auto common = intersect(intersect(ring_1, ring_2), ring_3);
+  for (const auto& [x, y] : common) {
+    std::cout << "(" << x << "," << y << ")\n";
+  }
+
   return 0;
 }
 
