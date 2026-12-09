@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -7,13 +8,36 @@
 
 namespace {
 
+// Seed: abcde
+// Password start: 60
+// Password length: 8
+
+std::string find_password(std::string seed, int start, int length) {
+  const int min_length = start + length;
+
+  int step = 1;
+  while (seed.size() < min_length) {
+    auto tmp = seed.substr(step - 1, step);
+    std::reverse(tmp.begin(), tmp.end());
+    seed += tmp;
+    ++step;
+  }
+
+  return seed.substr(start - 1, length);
+}
+
 long long part1(const std::vector<std::string>& lines) {
   (void)lines;
+  // std::cout << find_password("abcde", 60, 8) << "\n"; // example
+  std::cout << find_password("nrjgmfpv", 1492, 16) << "\n";
   return 0;
 }
 
 long long part2(const std::vector<std::string>& lines) {
   (void)lines;
+
+  long long start = 100000000000000 + 1492;
+  std::cout << start << "\n";
   return 0;
 }
 
