@@ -12,14 +12,18 @@ namespace {
 // Password start: 60
 // Password length: 8
 
-std::string find_password(std::string seed, int start, int length) {
-  const int min_length = start + length;
+std::string find_password(std::string seed, long long start, int length) {
+  const long long min_length = start + length;
 
-  int step = 1;
-  while (seed.size() < min_length) {
+  long long step = 1;
+  long long str_size = seed.size();
+
+  while (str_size < min_length) {
+    std::cout << "str_size = " << str_size << "\n";
     auto tmp = seed.substr(step - 1, step);
     std::reverse(tmp.begin(), tmp.end());
     seed += tmp;
+    str_size += tmp.size();
     ++step;
   }
 
@@ -37,6 +41,8 @@ long long part2(const std::vector<std::string>& lines) {
   (void)lines;
 
   long long start = 100000000000000 + 1492;
+  std::cout << find_password("abcde", start, 8) << "\n"; // example
+  // std::cout << find_password("nrjgmfpv", start, 16) << "\n";
   std::cout << start << "\n";
   return 0;
 }
